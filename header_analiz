@@ -1,0 +1,55 @@
+import requests 
+
+
+print("""
+⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+   HTTP HEADER ANALİZ PROGRAMINA HOS GELDİNİZ   
+⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+
+""")
+
+
+    
+
+
+def header_analiz(url):
+
+    try:
+        
+        if not url.startswith("http://") and not url.startswith("https://"):
+            url = "https://" + url
+
+       
+        site_cevap = requests.get(url, timeout=20)
+
+        
+        print("\nHTTP Header Bilgileri")
+        print("-" * 30)
+
+        
+        for baslik, deger in site_cevap.headers.items():
+            print(f"{baslik}: {deger}")
+
+        print("-" * 30)
+
+        print("Durum Kodu:", site_cevap.status_code)
+
+    
+    except requests.exceptions.ConnectionError:
+        print("Siteye Baglanilamadi Baglanti Hatasi !!!!")
+
+    
+    except requests.exceptions.Timeout:
+        print("Siteye Baglanilamadi Gec Cevap Verdi !!!!")
+
+    
+    except requests.exceptions.RequestException as hata:
+        print("Beklenmedik Bir Hata Olustu !!!!:", hata)
+
+site = input("Web sitesi giriniz: ")
+
+header_analiz(site)
+
+cikis = input("\nCikis yapmak icin enter tusuna basiniz !!!")
+print("Cikis Yapiliyor !!")
+print("Bir daha denemek isterseniz programi yeniden baslatmaniz lazim !!!")
